@@ -1,0 +1,2 @@
+# One working tree is read by both Windows and WSL (junction + symlink), so keep LF everywhere.
+* text=auto eol=lf

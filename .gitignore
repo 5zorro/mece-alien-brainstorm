@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.key
+
+# Scan output (gapfinder.py --json)
+*.json
+
+# Private, kept local: notes and per-tool agent files
+openitems.md
+CLAUDE.md
+.claude/
+.cursor/
+.codex/
+.aider*
+.windsurf/
+.continue/

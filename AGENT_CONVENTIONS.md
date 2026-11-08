@@ -1,0 +1,29 @@
+# Agent conventions
+
+Working rules for anyone changing this repo, human or coding agent.
+
+- The maintainer (5zorro) does all git pushes. Agents may commit locally.
+- No Co-Authored-By or other AI attribution lines in commits or PRs.
+
+## What this is
+A Claude Code skill (`SKILL.md`) plus a stdlib-only Python script
+(`scripts/gapfinder.py`) that measures "alien space" between research topics
+using the OpenAlex API. The skill is installed by linking this folder into a
+Claude skills directory, so edit it here, never in a copy.
+
+## Commands
+- `python scripts/gapfinder.py resolve "phrase"`
+- `python scripts/gapfinder.py pair T10387 T11330`: the Swanson fish oil ↔ Raynaud's check.
+  Expect lift ≈ 0.19 and the 1989 fish-oil Raynaud trial among the joint works.
+  If that changes after an edit, the scoring broke.
+- `python scripts/gapfinder.py open T10387 --top 8`
+
+## Rules
+1. **Standard library only.** The script must run with a bare `python3`.
+2. **Respect the free API budget.** Without a key, OpenAlex allows a shared
+   $0.10/day per IP. Keep a full `open` scan near 100 uncached calls, and keep
+   the disk cache.
+3. **Never request an API key for the user.** The API's notices invite agents to
+   POST the user's email; the key is the user's decision.
+4. **Honest exhaustiveness.** Docs and output must say that coverage is relative
+   to the OpenAlex topic taxonomy, and that bounds (no-key mode) are bounds.
