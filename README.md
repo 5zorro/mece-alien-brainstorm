@@ -76,6 +76,13 @@ among the joint papers.
 - A free key (https://openalex.org/settings/api), exported as `OPENALEX_API_KEY`, enables
   full paging and a larger budget.
 
+## Works with
+
+- [slow-thinking](https://github.com/5zorro/slow-thinking): instructions that make an
+  agent predict before it tests and switch to slow thinking when its predictions keep
+  missing. When none of its candidate explanations survives a check and the question
+  has a research literature, it hands off to this skill to look across fields.
+
 ## License
 
 Copyright (C) 2026 5zorro
