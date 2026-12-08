@@ -6,12 +6,14 @@ Working rules for anyone changing this repo, human or coding agent.
 - No Co-Authored-By or other AI attribution lines in commits or PRs.
 
 ## What this is
-A Claude Code skill (`SKILL.md`) plus a stdlib-only Python script
-(`scripts/gapfinder.py`) that measures "alien space" between research topics
-using the OpenAlex API. The skill is installed by linking this folder into a
+A Claude Code plugin holding one skill (`skills/mece-alien-brainstorm/SKILL.md`)
+plus a stdlib-only Python script (`skills/mece-alien-brainstorm/scripts/gapfinder.py`)
+that measures "alien space" between research topics using the OpenAlex API. The
+manifest is `.claude-plugin/plugin.json`; raise its `version` with every release. The
+skill is installed as a plugin, or by linking `skills/mece-alien-brainstorm` into a
 Claude skills directory, so edit it here, never in a copy.
 
-## Commands
+## Commands (run from `skills/mece-alien-brainstorm`)
 - `python scripts/gapfinder.py resolve "phrase"`
 - `python scripts/gapfinder.py pair T10387 T11330`: the Swanson fish oil ↔ Raynaud's check.
   Expect lift ≈ 0.19 and the 1989 fish-oil Raynaud trial among the joint works.

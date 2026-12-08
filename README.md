@@ -22,25 +22,32 @@ Ideas behind it: Swanson's ABC literature-based discovery (1986); Sourati & Evan
 
 ## Install
 
-Clone this repository and link (or copy) the folder into your Claude Code skills directory
-as `mece-alien-brainstorm`:
+As a Claude Code plugin (Claude Code 2.1.275 or later):
+
+```
+/plugin install mece-alien-brainstorm --marketplace 5zorro/mece-alien-brainstorm
+```
+
+Or clone this repository and link (or copy) the skill's folder,
+`skills/mece-alien-brainstorm`, into your Claude Code skills directory:
 
 ```bash
 git clone https://github.com/5zorro/mece-alien-brainstorm.git
-ln -s "$PWD/mece-alien-brainstorm" ~/.claude/skills/mece-alien-brainstorm
+ln -s "$PWD/mece-alien-brainstorm/skills/mece-alien-brainstorm" ~/.claude/skills/mece-alien-brainstorm
 ```
 
 On Windows, a directory junction works without admin rights:
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\mece-alien-brainstorm" -Target "C:\path\to\mece-alien-brainstorm"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\mece-alien-brainstorm" -Target "C:\path\to\mece-alien-brainstorm\skills\mece-alien-brainstorm"
 ```
 
 Then ask Claude for non-obvious or "alien" ideas on a topic, or type `/mece-alien-brainstorm`.
 
 ## The gap finder on its own
 
-`scripts/gapfinder.py` needs only Python 3.9+ and its standard library.
+`skills/mece-alien-brainstorm/scripts/gapfinder.py` needs only Python 3.9+ and its
+standard library. From that skill folder:
 
 ```bash
 python3 scripts/gapfinder.py resolve "omega-3 fatty acids"   # phrase -> OpenAlex topic ids
@@ -75,6 +82,16 @@ among the joint papers.
   cached for 30 days in `~/.cache/mece-alien`.
 - A free key (https://openalex.org/settings/api), exported as `OPENALEX_API_KEY`, enables
   full paging and a larger budget.
+
+## What it sends and stores
+
+- `gapfinder.py` sends search phrases and topic ids to the OpenAlex API
+  (`api.openalex.org`), plus your `OPENALEX_API_KEY` if you set one. It sends nothing
+  else, and nowhere else.
+- It caches OpenAlex's responses for 30 days in `~/.cache/mece-alien`, and writes a
+  results file only when given `--json`.
+- In Phase 4, Claude checks each idea with whatever search tools your session has
+  (such as web search).
 
 ## Works with
 
