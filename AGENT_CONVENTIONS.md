@@ -12,6 +12,9 @@ that measures "alien space" between research topics using the OpenAlex API. The
 manifest is `.claude-plugin/plugin.json`; raise its `version` with every release. The
 skill is installed as a plugin, or by linking `skills/mece-alien-brainstorm` into a
 Claude skills directory, so edit it here, never in a copy.
+Not submitted to the Claude directory (5zorro's decision, 2026-12-08): its portal
+refused scripts from unverified publishers, and the scripts are the point here, so
+the plugin installs from GitHub only (`.claude-plugin/marketplace.json`).
 
 ## Commands (run from `skills/mece-alien-brainstorm`)
 - `python scripts/gapfinder.py resolve "phrase"`
