@@ -1,0 +1,8 @@
+{
+  "name": "5zorro-mece-alien-brainstorm",
+  "description": "The mece-alien-brainstorm plugin by 5zorro, installable straight from this repository.",
+  "owner": { "name": "5zorro", "url": "https://github.com/5zorro" },
+  "plugins": [
+    { "name": "mece-alien-brainstorm", "source": "./" }
+  ]
+}

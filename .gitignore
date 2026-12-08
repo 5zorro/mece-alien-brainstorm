@@ -6,6 +6,8 @@ __pycache__/
 
 # Scan output (gapfinder.py --json)
 *.json
+# ...but not the plugin's manifests (hidden by *.json until 2026-12-08)
+!.claude-plugin/*.json
 
 # Private, kept local: notes and per-tool agent files
 openitems.md

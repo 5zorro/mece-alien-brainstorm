@@ -1,0 +1,11 @@
+{
+  "name": "mece-alien-brainstorm",
+  "displayName": "MECE alien brainstorm",
+  "version": "0.1.0",
+  "description": "Brainstorm ideas that are actually new: map the obvious ones exhaustively (MECE), then search the OpenAlex research catalog for topics that should meet but that few papers or researchers connect.",
+  "author": { "name": "5zorro", "url": "https://github.com/5zorro" },
+  "homepage": "https://github.com/5zorro/mece-alien-brainstorm",
+  "repository": "https://github.com/5zorro/mece-alien-brainstorm",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["brainstorming", "research", "literature-based discovery", "openalex"]
+}
